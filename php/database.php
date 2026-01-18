@@ -12,6 +12,7 @@ include __DIR__ . "/objects/partenaires.php";
 include __DIR__ . "/objects/equipe.php";
 include __DIR__ . "/objects/joueur.php";
 include __DIR__ . "/objects/staff.php";
+include __DIR__ . "/objects/staffequipe.php";
 
 class Database {
     private static $instance = null;
@@ -291,7 +292,23 @@ class Database {
     
         return $staffs;
     }
+    public function loadStaffEquipe($id_equipe, $id_staff) {
     
+        $sql = "SELECT staff_equipe, *
+                FROM staff_equipe
+                WHERE id_equipe = :id_equipe AND id_staff = :id_staff";
+    
+        $stmt = $this->connection->prepare($sql); // Préparer la requête
+        $stmt->execute(["id_equipe" => $id_equipe, "id_staff" => $id_staff]); // Lier le paramètre
+    
+        $result = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    
+        $staffs[] = new StaffEquipe(
+            $result['id_equipe'],
+            $result['id_staff'],
+        );
+    return $staffs;
+    }
 }
 
 

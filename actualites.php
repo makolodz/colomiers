@@ -39,6 +39,7 @@
             <?php 
                 endforeach; 
             ?>
+
         </div>
     </main>
 
